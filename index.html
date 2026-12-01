@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore cameras and lenses, compare estimated prices, and find gear within your budget.">
+  <title>FrameFinder | Photography Gear Catalogue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">FRAME<span>FINDER</span></a>
+    <nav>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#budget-finder">Budget finder</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">THE PHOTOGRAPHER'S GEAR LIBRARY</p>
+      <h1>Find the gear<br><span>that fits your vision.</span></h1>
+      <p>Explore camera bodies and lenses, compare systems, and discover gear that fits your budget.</p>
+      <a class="primary" href="#budget-finder">Find cameras by budget <span>→</span></a>
+    </section>
+
+    <section id="budget-finder" class="panel budget-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SMART GEAR MATCH</p>
+          <h2>Find cameras within your budget</h2>
+          <p class="muted">Enter your budget in Indian rupees. You can optionally narrow results by lens mount.</p>
+        </div>
+      </div>
+      <div class="budget-controls">
+        <label>Maximum budget (₹)
+          <input id="budget" type="number" min="1" step="500" placeholder="e.g. 30000">
+        </label>
+        <label>Camera lens mount (optional)
+          <select id="budget-mount"><option value="all">Any mount</option></select>
+        </label>
+        <button id="find-budget" class="primary button-primary">Find cameras</button>
+      </div>
+      <p id="budget-message" class="muted" aria-live="polite">Enter a budget to see cameras with a known estimated price.</p>
+      <div id="budget-results" class="catalogue-grid"></div>
+    </section>
+
+    <section id="catalogue" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FRAMEFINDER GEAR LIBRARY</p>
+          <h2>Camera & lens catalogue</h2>
+          <p id="status" class="muted">Loading catalogue...</p>
+        </div>
+        <button id="reload" class="secondary">↻ Refresh data</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong id="camera-count">0</strong><span>Camera bodies</span></div>
+        <div class="stat"><strong id="lens-count">0</strong><span>Lenses</span></div>
+        <div class="stat"><strong id="brand-count">0</strong><span>Brands</span></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-kind="cameras">Cameras</button>
+        <button class="tab" data-kind="lenses">Lenses</button>
+      </div>
+
+      <div class="filters">
+        <label>Search
+          <input id="search" type="search" placeholder="Model, brand, mount...">
+        </label>
+        <label>Brand
+          <select id="brand"><option value="all">All brands</option></select>
+        </label>
+        <label>Mount
+          <select id="mount"><option value="all">All mounts</option></select>
+        </label>
+        <label>Era
+          <select id="era">
+            <option value="all">All eras</option>
+            <option value="digital">Digital / modern</option>
+            <option value="film">Film / vintage</option>
+          </select>
+        </label>
+      </div>
+
+      <section id="compatibility" class="compatibility">
+        <div>
+          <h3>Lens compatibility finder</h3>
+          <p class="muted">Choose a mount to show lenses listed for that camera system.</p>
+        </div>
+        <label>Camera mount
+          <select id="camera-mount"><option value="all">Any mount</option></select>
+        </label>
+      </section>
+
+      <div class="results-heading">
+        <h3 id="results-title">Cameras</h3>
+        <span id="result-count" class="muted">0 results</span>
+      </div>
+      <div id="results" class="catalogue-grid"></div>
+      <div class="pagination">
+        <button id="previous" class="secondary">← Previous</button>
+        <span id="page-number">Page 1</span>
+        <button id="next" class="secondary">Next →</button>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <p class="eyebrow">ABOUT FRAMEFINDER</p>
+      <h2>Better gear decisions start here.</h2>
+      <p>FrameFinder is a growing photography reference catalogue. It helps you explore camera bodies, lenses, lens mounts and indicative prices.</p>
+      <p class="muted">Prices are approximate guide prices in INR, not live shop quotes. Used prices vary with condition, accessories, location and seller. Verify compatibility and prices before buying. An adapter may be required for some lens-camera combinations.</p>
+      <p class="muted">The online catalogue may be incomplete. Unknown prices are shown as “Price not listed” and are not included in budget results.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© 2026 FrameFinder</span><span>Made for photographers.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
